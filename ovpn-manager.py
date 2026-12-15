@@ -420,10 +420,9 @@ def import_profile(path, name, username, password, save_password,
     mods = ["connection.id", name,
             "connection.autoconnect", "no",
             "+vpn.data", "data-ciphers=" + ":".join(ciphers)]
-    fallback = prof.cipher if prof.cipher and \
-        prof.cipher.upper() not in ("BF-CBC", "NONE") else ""
-    if fallback:
-        mods += ["+vpn.data", "data-ciphers-fallback=" + fallback]
+    # "data-ciphers-fallback" NICHT setzen: network-manager-openvpn < 1.12
+    # (z. B. 1.10.x in Mint 22) lehnt den Schlüssel mit "BadArguments" ab,
+    # die Verbindung startet dann gar nicht. Als Fallback dient "cipher".
 
     use_userpass = prof.needs_userpass or bool(username)
     if use_userpass:
