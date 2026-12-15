@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=VPN-Profile
+GenericName=OpenVPN-Profile verwalten
+Comment=OpenVPN-Profile (.ovpn) importieren, verbinden und löschen
+Exec=ovpn-manager %f
+Icon=network-vpn
+Terminal=false
+Categories=Network;Settings;
+MimeType=application/x-openvpn-profile;
+Keywords=VPN;OpenVPN;ovpn;Sophos;
